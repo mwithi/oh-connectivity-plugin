@@ -1,0 +1,102 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0
+                             https://maven.apache.org/xsd/maven-4.0.0.xsd">
+  <modelVersion>4.0.0</modelVersion>
+
+  <groupId>org.isf.plugin.example</groupId>
+  <artifactId>oh-connectivity-plugin</artifactId>
+  <version>1.0.0</version>
+  <packaging>jar</packaging>
+
+  <name>OH Connectivity Check Plugin</name>
+  <description>
+    Shows a banner indicating whether the OH server can reach the Open Hospital
+    configuration endpoint on the internet (https://conf.open-hospital.org/oh-conf.json).
+    Reference implementation of PluginCapability.EXTERNAL_INTEGRATION and UI_COMPONENT_OVERRIDE.
+    The check is performed server-side via ctx.httpClient() — the allowlist-enforced
+    HTTP client provided by PluginContext.
+  </description>
+
+  <properties>
+    <java.version>17</java.version>
+    <maven.compiler.source>17</maven.compiler.source>
+    <maven.compiler.target>17</maven.compiler.target>
+    <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
+    <spi.version>1.0.0</spi.version>
+  </properties>
+
+  <dependencies>
+    <dependency>
+      <groupId>org.isf</groupId>
+      <artifactId>OH-plugin-spi</artifactId>
+      <version>${spi.version}</version>
+      <scope>provided</scope>
+    </dependency>
+    <dependency>
+      <groupId>org.isf</groupId>
+      <artifactId>OH-plugin-spi-test</artifactId>
+      <version>${spi.version}</version>
+      <scope>test</scope>
+    </dependency>
+    <dependency>
+      <groupId>org.junit.jupiter</groupId>
+      <artifactId>junit-jupiter</artifactId>
+      <version>5.11.3</version>
+      <scope>test</scope>
+    </dependency>
+    <dependency>
+      <groupId>org.assertj</groupId>
+      <artifactId>assertj-core</artifactId>
+      <version>3.26.3</version>
+      <scope>test</scope>
+    </dependency>
+  </dependencies>
+
+  <build>
+    <plugins>
+      <plugin>
+        <groupId>org.apache.maven.plugins</groupId>
+        <artifactId>maven-compiler-plugin</artifactId>
+        <version>3.13.0</version>
+        <configuration><release>17</release></configuration>
+      </plugin>
+      <plugin>
+        <groupId>org.apache.maven.plugins</groupId>
+        <artifactId>maven-surefire-plugin</artifactId>
+        <version>3.5.1</version>
+      </plugin>
+    </plugins>
+  </build>
+
+  <profiles>
+    <profile>
+      <id>package-plugin</id>
+      <build>
+        <plugins>
+          <plugin>
+            <groupId>org.isf</groupId>
+            <artifactId>plugin-maven-plugin</artifactId>
+            <version>1.0.0</version>
+            <executions>
+              <execution>
+                <id>build-frontend</id>
+                <goals><goal>build-frontend</goal></goals>
+              </execution>
+              <execution>
+                <id>generate-manifest</id>
+                <goals><goal>generate-manifest</goal></goals>
+              </execution>
+              <execution>
+                <id>package-zip</id>
+                <goals><goal>package-zip</goal></goals>
+              </execution>
+            </executions>
+          </plugin>
+        </plugins>
+      </build>
+    </profile>
+  </profiles>
+
+</project>
